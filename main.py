@@ -9,11 +9,18 @@ REVIEW = (
 )
 
 
+def checked(review: str) -> str:
+    """Return the review only if it is one non-blank line within the cap."""
+    line = review.strip()
+    if not line or "\n" in line or len(line) > 199:
+        raise ValueError(f"review must be 1-199 chars on one line, got {len(line)}")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(REVIEW) <= 199, len(REVIEW)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(REVIEW)
+        fh.write(checked(REVIEW))
 
 
 if __name__ == "__main__":
